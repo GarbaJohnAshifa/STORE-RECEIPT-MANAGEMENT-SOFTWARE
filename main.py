@@ -150,7 +150,10 @@ class ReceiptApp:
             file.write("===================================================\n")
             file.write("Item No | Name        | Unit Price | Qty | Total\n")
             file.write("---------------------------------------------------\n")
-            file.writelines(f"{item.item_no:<7} | {item.name:<10} | {item.unit_price:<9} FCFA | {item.quantity:<3} | {item.total_price:<5}\n" for item in receipt.items)
+            file.writelines(
+                f"{item.item_no:<7} | {item.name:<10} | {item.unit_price:<9} FCFA | {item.quantity:<3} | {item.total_price:<5}\n"
+                for item in receipt.items
+            )
             file.write("===================================================\n")
             file.write(f"Total: {receipt.calculate_total()} FCFA\n")
             file.write("===================================================\n")
