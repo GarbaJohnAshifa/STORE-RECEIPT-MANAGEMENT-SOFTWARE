@@ -13,6 +13,16 @@ class Item:
     unit_price: float
     quantity: int
 
+    def __post_init__(self) -> None:
+        if not self.item_no.strip():
+            raise ValueError("Item number cannot be empty.")
+        if not self.name.strip():
+            raise ValueError("Item name cannot be empty.")
+        if self.unit_price < 0:
+            raise ValueError("Unit price cannot be negative.")
+        if self.quantity <= 0:
+            raise ValueError("Quantity must be greater than zero.")
+
     @property
     def total_price(self) -> float:
         return self.unit_price * self.quantity
