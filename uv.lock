@@ -170,11 +170,19 @@ dependencies = [
     { name = "ruff" },
 ]
 
+[package.dev-dependencies]
+dev = [
+    { name = "mypy" },
+]
+
 [package.metadata]
 requires-dist = [
     { name = "mypy", specifier = ">=2.5.0" },
     { name = "ruff", specifier = ">=0.17.7" },
 ]
+
+[package.metadata.requires-dev]
+dev = [{ name = "mypy", specifier = ">=2.5.0" }]
 
 [[package]]
 name = "typing-extensions"
